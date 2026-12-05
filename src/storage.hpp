@@ -16,7 +16,7 @@ public:
   void set(std::string_view key, std::string_view value) {
     auto &shard = shard_for(key);
     std::scoped_lock lock{shard.mutex};
-    shard.data.insert_or_assign(std::string{key}, std::string{key});
+    shard.data.insert_or_assign(std::string{key}, std::string{value});
   }
   std::optional<std::string> get(std::string_view key) {
     auto &shard = shard_for(key);
